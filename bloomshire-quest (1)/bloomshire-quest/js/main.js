@@ -180,9 +180,13 @@
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(
         function () { flash('Copied!', true); },
-        function () { flash(fallbackCopy(text) ? 'Copied!' : 'Copy failed', true); });
+        function () {
+          var ok = fallbackCopy(text);
+          flash(ok ? 'Copied!' : 'Copy failed', ok);
+        });
     } else {
-      flash(fallbackCopy(text) ? 'Copied!' : 'Copy failed', true);
+      var ok = fallbackCopy(text);
+      flash(ok ? 'Copied!' : 'Copy failed', ok);
     }
   });
 

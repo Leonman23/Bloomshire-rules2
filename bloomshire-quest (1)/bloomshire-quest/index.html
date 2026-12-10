@@ -11,11 +11,382 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --bg: #1d120c;
+      --surface: #2b1b12;
+      --surface-hover: #382418;
+      --border: #4d3323;
+      --text: #f7efe6;
+      --muted: #c7b29e;
+      --accent: #f3a833;
+      --accent-text: #1d120c;
+      --tag-bg: #3d271a;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #faf5ee;
+      --surface: #ffffff;
+      --surface-hover: #f2e8dc;
+      --border: #dfd1c0;
+      --text: #24160f;
+      --muted: #6b5344;
+      --accent: #d98218;
+      --accent-text: #ffffff;
+      --tag-bg: #efe3d3;
+      --shadow: 0 6px 18px rgba(36, 22, 15, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo img { height: 36px; display: block; }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn:hover, .btn.active {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn.theme {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+
+    /* RULES */
+    .rules {
+      list-style: none;
+      text-align: left;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .rules li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      font-size: 1.02rem;
+    }
+
+    .rules .num {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .extra {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .cta { margin-bottom: 14px; }
+
+    .copy {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .copy:hover { background: var(--surface-hover); }
+
+    .play {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 15px 32px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .play:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .once {
+      max-width: 620px;
+      margin: 18px auto 44px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      font-size: 0.98rem;
+    }
+
+    /* SHOP / PREVIEWS */
+    .shop {
+      margin-top: 44px;
+      text-align: left;
+    }
+
+    .shop h2, .socials h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .tile-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tile strong { font-size: 1.02rem; }
+    .tile small { color: var(--muted); font-size: 0.85rem; }
+
+    /* SOCIALS */
+    .socials {
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .soc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .soc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s;
+    }
+
+    .soc:hover { border-color: var(--accent); }
+    .soc b { color: var(--accent); font-size: 0.85rem; }
+    .soc span { color: var(--muted); font-size: 0.92rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 7, 4, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox[hidden] { display: none; }
+
+    .lb-fig {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .lb-fig video {
+      width: 100%;
+      border-radius: 10px;
+      background: #120b07;
+      min-height: 220px;
+      margin-bottom: 10px;
+    }
+
+    .lb-fig figcaption {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lb-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ===== NAV (links match bloomshire.xyz/townhall) ===== -->
+  <!-- ===== NAV ===== -->
   <header class="nav">
     <a class="logo" href="https://bloomshire.xyz/" aria-label="Bloomshire home">
       <img src="https://bloomshire.xyz/assets/brand/bloomshire-logo.png" alt="Bloomshire">
@@ -52,7 +423,7 @@
 
     <p class="once">ONCE you finish the task, go to the booth and defeat the boss for a chance to win an NFT, a cosmetic, the weapon of your choice, or VIP in the game.</p>
 
-    <!-- ===== WEAPONS (tiles are built by js/main.js) ===== -->
+    <!-- ===== WEAPONS ===== -->
     <section class="shop" id="weapons" aria-labelledby="weapons-title">
       <h2 id="weapons-title">Weapons</h2>
       <p class="hint">Tap a weapon to watch its preview.</p>
@@ -91,7 +462,7 @@
     © 2026 Bloomshire
   </footer>
 
-  <!-- ===== PREVIEW POP-UP (one shared by weapons and cosmetics) ===== -->
+  <!-- ===== PREVIEW POP-UP ===== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Item preview" hidden>
     <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close preview">&#10005;</button>
     <button class="lb-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous item">&#9664;</button>
@@ -106,6 +477,16 @@
     <button class="lb-btn lb-nav lb-next" id="lb-next" type="button" aria-label="Next item">&#9654;</button>
   </div>
 
-  <script src="js/main.js"></script>
-</body>
-</html>
+  <script>
+    // Replace src URLs with your actual .mp4 preview paths when ready
+    const WEAPONS = [
+      { name: "Sunforge Blade", type: "sword", sub: "Sword · Rare", src: "" },
+      { name: "Timbercleaver", type: "axe", sub: "Axe · Rare", src: "" },
+      { name: "Whisperwood Bow", type: "bow", sub: "Bow · Epic", src: "" },
+      { name: "Elderbloom Staff", type: "staff", sub: "Staff · Epic", src: "" }
+    ];
+
+    const COSMETICS = [
+      { name: "LaroPH Festival Cape", sub: "Back Cosmetic · Event Exclusive", src: "" },
+      { name: "Golden Sprout Crown", sub: "Headgear · Rare", src: "" },
+      {

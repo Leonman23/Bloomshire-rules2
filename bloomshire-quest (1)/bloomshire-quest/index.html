@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24160f">
+  <title>Bloomshire × LaroPH Festival – Game Quest</title>
+  <meta name="description" content="Join the Bloomshire Game Quest at LaroPH Festival Booth #6. Rules, prizes and social links.">
+  <link rel="icon" href="https://bloomshire.xyz/assets/brand/bloomshire-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAV (links match bloomshire.xyz/townhall) ===== -->
+  <header class="nav">
+    <a class="logo" href="https://bloomshire.xyz/" aria-label="Bloomshire home">
+      <img src="https://bloomshire.xyz/assets/brand/bloomshire-logo.png" alt="Bloomshire">
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="btn" href="https://bloomshire.xyz/townhall#home">Town Hall</a>
+      <a class="btn" href="https://bloomshire.xyz/townhall#holdings">Holdings</a>
+      <a class="btn" href="https://bloomshire.xyz/townhall#market">Marketplace</a>
+      <a class="btn" href="https://bloomshire.xyz/townhall#token">Treasury</a>
+      <a class="btn" href="https://bloomshire.xyz/townhall#board">Leaderboard</a>
+      <a class="btn active" href="#top" aria-current="page">Profile</a>
+    </nav>
+    <button class="btn theme" id="theme-toggle" type="button" aria-label="Switch light or dark mode">Light mode</button>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== RULES ===== -->
+    <span class="eyebrow">LAROPH FESTIVAL · BOOTH #6</span>
+    <h1>Bloomshire Game Quest</h1>
+    <p class="sub">Finish the quest, beat the boss and win prizes!</p>
+
+    <ol class="rules">
+      <li><span class="num">1.</span> TAP THE PLAY BUTTON BELOW TO START THE TASK</li>
+      <li><span class="num">2.</span> Take a picture showing Bloomshire in our booth #6 and post it on your social media with the hashtags <span class="tag">#BloomshireLaroPH</span> <span class="tag">#LaroPHFestival</span></li>
+      <li><span class="num">3.</span> Show your proof to any team member at our booth for a chance to win PRIZES!</li>
+    </ol>
+
+    <p class="extra">You can tag <span class="tag">@Bloomshire_</span> on X or tag <span class="tag">LaroPHFestival</span> on Facebook for additional rewards.</p>
+
+    <p class="cta"><button class="copy" id="copy-tags" type="button" data-copy="#BloomshireLaroPH #LaroPHFestival">Copy hashtags</button></p>
+
+    <p class="cta"><a id="play" class="play" href="https://bloomshire.xyz/play" target="_blank" rel="noopener">PLAY THE GAME QUEST</a></p>
+
+    <p class="once">ONCE you finish the task, go to the booth and defeat the boss for a chance to win an NFT, a cosmetic, the weapon of your choice, or VIP in the game.</p>
+
+    <!-- ===== WEAPONS (tiles are built by js/main.js) ===== -->
+    <section class="shop" id="weapons" aria-labelledby="weapons-title">
+      <h2 id="weapons-title">Weapons</h2>
+      <p class="hint">Tap a weapon to watch its preview.</p>
+      <div class="tabs" id="weapon-tabs" role="tablist" aria-label="Weapon type">
+        <button class="tab" role="tab" data-filter="all"   aria-selected="true"  type="button">All</button>
+        <button class="tab" role="tab" data-filter="sword" aria-selected="false" type="button" tabindex="-1">Swords</button>
+        <button class="tab" role="tab" data-filter="axe"   aria-selected="false" type="button" tabindex="-1">Axes</button>
+        <button class="tab" role="tab" data-filter="bow"   aria-selected="false" type="button" tabindex="-1">Bows</button>
+        <button class="tab" role="tab" data-filter="staff" aria-selected="false" type="button" tabindex="-1">Staffs</button>
+      </div>
+      <div class="grid" id="weapon-grid" role="tabpanel"></div>
+    </section>
+
+    <!-- ===== COSMETICS ===== -->
+    <section class="shop" id="cosmetics" aria-labelledby="cosmetics-title">
+      <h2 id="cosmetics-title">Cosmetics</h2>
+      <p class="hint">Tap a cosmetic to watch its preview.</p>
+      <div class="grid" id="cosmetic-grid"></div>
+    </section>
+
+    <!-- ===== SOCIALS ===== -->
+    <section class="socials" id="socials">
+      <h2>Find us online</h2>
+      <div class="soc-grid">
+        <a class="soc" href="https://x.com/Bloomshire_" target="_blank" rel="noopener"><b>X / TWITTER</b><span>x.com/Bloomshire_</span></a>
+        <a class="soc" href="https://discord.gg/Bloomshire" target="_blank" rel="noopener"><b>DISCORD</b><span>discord.gg/Bloomshire</span></a>
+        <a class="soc" href="https://bloomshire.xyz/townhall#home" target="_blank" rel="noopener"><b>WEBSITE</b><span>bloomshire.xyz/townhall</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://bloomshire.xyz/">Home</a> ·
+    <a href="https://docs.bloomshire.xyz">Docs</a> ·
+    <a href="https://bloomshire.xyz/media-kit/">Media kit</a><br>
+    © 2026 Bloomshire
+  </footer>
+
+  <!-- ===== PREVIEW POP-UP (one shared by weapons and cosmetics) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Item preview" hidden>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close preview">&#10005;</button>
+    <button class="lb-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous item">&#9664;</button>
+    <figure class="lb-fig">
+      <video id="lb-video" muted loop playsinline preload="metadata"></video>
+      <figcaption>
+        <strong id="lb-name"></strong>
+        <span id="lb-sub"></span>
+        <small id="lb-count"></small>
+      </figcaption>
+    </figure>
+    <button class="lb-btn lb-nav lb-next" id="lb-next" type="button" aria-label="Next item">&#9654;</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
